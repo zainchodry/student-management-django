@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Create Account{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6 col-lg-5">
+      <div class="card shadow-lg border-0 rounded-4 p-4" style="background: #ffffff;">
+        <h2 class="mb-4 text-center fw-bold text-primary">Create an Account</h2>
+
+        <form method="post" action="">
+          {% csrf_token %}
+          <div class="form-content">
+            {% for fm in form %}
+              <div class="form-group mb-3">
+                <label class="fw-semibold">{{ fm.label_tag }}</label>
+                {{ fm }}
+                <small class="text-danger">{{ fm.errors|striptags }}</small>
+              </div>
+            {% endfor %}
+          </div>
+
+          <div class="text-center mt-4">
+            <button type="submit" class="btn btn-success btn-lg px-4 me-2">Register</button>
+            <a href="{% url 'login' %}" class="btn btn-warning btn-lg px-4">Back to Login</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #f3f4f6, #e3f2fd);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  .card {
+    transition: all 0.3s ease;
+  }
+
+  .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  h2 {
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+  }
+
+  form label {
+    color: #333;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  form input, 
+  form select, 
+  form textarea {
+    width: 100%;
+    border: 1px solid #ced4da;
+    border-radius: 10px;
+    padding: 10px 14px;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+  }
+
+  form input:focus, 
+  form select:focus, 
+  form textarea:focus {
+    border-color: #1976d2;
+    box-shadow: 0 0 6px rgba(25, 118, 210, 0.3);
+    outline: none;
+  }
+
+  .text-danger {
+    font-size: 0.9rem;
+  }
+
+  .btn {
+    border-radius: 30px;
+    transition: all 0.2s ease-in-out;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+</style>
+{% endblock content %}

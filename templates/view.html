@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block title %}View Students{% endblock title %}
+
+{% block content %}
+<div class="container my-5">
+
+  <h2 class="text-center mb-4 fw-bold text-primary">Student List</h2>
+
+  {% if students %}
+  <div class="table-responsive shadow rounded">
+    <table class="table table-hover align-middle mb-0">
+      <thead class="table-primary text-center">
+        <tr>
+          <th scope="col">#</th>
+          <th scope="col">First Name</th>
+          <th scope="col">Last Name</th>
+          <th scope="col">Email</th>
+          <th scope="col">Department</th>
+          <th scope="col">Learnings</th>
+          <th scope="col">Phone</th>
+          <th scope="col">Address</th>
+          <th scope="col">Enrollment Date</th>
+        </tr>
+      </thead>
+      <tbody class="text-center">
+        {% for i in students %}
+        <tr>
+          <th scope="row">{{ forloop.counter }}</th>
+          <td>{{ i.firstname }}</td>
+          <td>{{ i.lastname }}</td>
+          <td>{{ i.email }}</td>
+          <td>{{ i.department }}</td>
+          <td>
+            {% for learning in i.learnings.all %}
+              {{ learning.name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+              No Learnings Assigned
+            {% endfor %}
+          </td>
+          
+          <td>{{ i.phone }}</td>
+          <td>{{ i.address }}</td>
+          <td>{{ i.enrollment_date }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+    <div class="alert alert-info text-center mt-4" role="alert">
+      No students found.
+    </div>
+  {% endif %}
+
+  <div class="text-center mt-4">
+    <a href="{% url 'oscar:home' %}" class="btn btn-outline-warning btn-lg px-4">Back to Home</a>
+  </div>
+</div>
+
+<style>
+  body {
+    background: linear-gradient(135deg, #f9fafb, #e3f2fd);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+  h2 {
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+  }
+
+  .table {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .table th {
+    background-color: #1976d2;
+    color: white;
+    font-weight: 600;
+  }
+
+  .table-hover tbody tr:hover {
+    background-color: #e3f2fd;
+    transition: background-color 0.3s ease;
+  }
+
+  .btn {
+    transition: all 0.2s ease-in-out;
+  }
+
+  .btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+  }
+
+  .shadow {
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+  }
+</style>
+{% endblock content %}
